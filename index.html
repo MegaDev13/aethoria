@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AETHORIA — Atlas do Mundo Conhecido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dark: #8a6520;
+    --crimson: #8b1a1a;
+    --crimson-light: #c0392b;
+    --ink: #0d0a07;
+    --parchment: #f5ead6;
+    --parchment-dark: #e8d5b0;
+    --parchment-mid: #eedfc0;
+    --ash: #2a2218;
+    --smoke: #1a1510;
+    --ember: #d4541a;
+    --silver: #b8c4d0;
+    --mist: #8a9aaa;
+    --text-body: #3a2e20;
+    --dragon-red: #7a1515;
+    --dragon-dark: #3d0a0a;
+    --purple: #4a1a6a;
+    --deep-blue: #0d1f3c;
+    --forest: #1a3a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background-color: var(--smoke);
+    color: var(--parchment);
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--ink); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
+
+  /* ─── COVER ─── */
+  .cover {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .cover-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1800&q=85');
+    background-size: cover;
+    background-position: center 30%;
+    filter: brightness(0.18) sepia(0.6);
+  }
+  .cover-overlay {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 20%, var(--ink) 75%),
+                linear-gradient(to bottom, var(--ink) 0%, transparent 15%, transparent 70%, var(--ink) 100%);
+  }
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 4rem 2rem;
+    max-width: 900px;
+  }
+  .cover-ornament {
+    font-size: 1.8rem;
+    color: var(--gold);
+    letter-spacing: 1.5rem;
+    margin-bottom: 2rem;
+    opacity: 0.6;
+    animation: fadeIn 2s ease both;
+  }
+  .cover-subtitle-top {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.5rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeIn 1.5s ease 0.3s both;
+  }
+  .cover-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(4.5rem, 14vw, 10rem);
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 0.88;
+    text-shadow: 0 0 100px rgba(201,168,76,0.5), 0 4px 30px rgba(0,0,0,0.9);
+    animation: titleReveal 2s ease 0.5s both;
+    letter-spacing: -0.02em;
+  }
+  .cover-title-accent {
+    display: block;
+    font-size: 0.3em;
+    font-family: 'Cinzel', serif;
+    font-weight: 400;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-shadow: none;
+    margin-top: 0.6em;
+  }
+  .cover-divider {
+    width: 400px;
+    max-width: 80vw;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 2.5rem auto;
+    animation: fadeIn 2s ease 1s both;
+  }
+  .cover-subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.75rem, 1.8vw, 1rem);
+    letter-spacing: 0.4rem;
+    color: var(--parchment);
+    opacity: 0.65;
+    text-transform: uppercase;
+    animation: fadeIn 2s ease 1.2s both;
+  }
+  .cover-tagline {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--silver);
+    margin-top: 1.5rem;
+    opacity: 0.7;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    animation: fadeIn 2s ease 1.6s both;
+  }
+  .cover-badge {
+    display: inline-block;
+    margin-top: 2.5rem;
+    padding: 0.6rem 2rem;
+    border: 1px solid var(--gold-dark);
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    animation: fadeIn 2s ease 1.8s both;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes titleReveal {
+    from { opacity: 0; transform: scale(0.92); filter: blur(8px); }
+    to { opacity: 1; transform: scale(1); filter: blur(0); }
+  }
+
+  /* ─── TOC ─── */
+  .toc-section {
+    background: var(--ash);
+    border-top: 3px solid var(--gold-dark);
+    border-bottom: 3px solid var(--gold-dark);
+    padding: 5rem 2rem;
+  }
+  .toc-inner { max-width: 1000px; margin: 0 auto; }
+  .toc-header { text-align: center; margin-bottom: 3rem; }
+  .toc-header h2 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2rem;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+  .toc-header p {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.4rem;
+    color: var(--mist);
+    text-transform: uppercase;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0.8rem;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid rgba(201,168,76,0.2);
+    text-decoration: none;
+    color: var(--parchment);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .toc-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+  }
+  .toc-item:hover { background: rgba(201,168,76,0.08); border-color: var(--gold); }
+  .toc-item:hover::before { transform: scaleY(1); }
+  .toc-num {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    opacity: 0.7;
+    min-width: 28px;
+  }
+  .toc-text {
+    font-family: 'Cinzel', serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.04rem;
+  }
+  .toc-sub {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.75rem;
+    color: var(--mist);
+    margin-left: auto;
+    font-style: italic;
+    margin-right: 0.5rem;
+  }
+  .toc-arrow { margin-left: auto; color: var(--gold); opacity: 0; transition: opacity 0.3s; }
+  .toc-item:hover .toc-arrow { opacity: 1; }
+
+  /* ─── CHAPTER HERO ─── */
+  .chapter-hero {
+    position: relative;
+    height: 320px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 2.5rem 3rem;
+  }
+  .chapter-hero-bg {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.22) sepia(0.4);
+    transition: transform 8s ease;
+  }
+  .chapter-hero:hover .chapter-hero-bg { transform: scale(1.03); }
+  .chapter-hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--ink) 25%, transparent 100%),
+                linear-gradient(to top, var(--ink) 0%, transparent 55%);
+  }
+  .chapter-hero-content { position: relative; z-index: 2; }
+  .chapter-label {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.35rem;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    opacity: 0.85;
+  }
+  .chapter-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    color: var(--gold-light);
+    line-height: 1.1;
+  }
+  .chapter-desc {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.05rem;
+    color: var(--silver);
+    margin-top: 0.6rem;
+    font-style: italic;
+    max-width: 550px;
+    opacity: 0.85;
+  }
+
+  /* ─── CONTENT ─── */
+  .content-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+  .chapter-section { background: var(--smoke); }
+  .chapter-section:nth-child(even) { background: #16120e; }
+
+  /* ─── SECTION TITLES ─── */
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.55rem;
+    color: var(--gold-light);
+    border-bottom: 2px solid var(--gold-dark);
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.5rem;
+    margin-top: 3rem;
+  }
+  .section-title::before { content: '◆ '; color: var(--gold); font-size: 0.75em; }
+  .subsection-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    color: var(--gold);
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--gold-dark);
+  }
+  .sub-sub-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: var(--parchment);
+    margin-top: 1.5rem;
+    margin-bottom: 0.7rem;
+    opacity: 0.85;
+  }
+
+  /* ─── BODY TEXT ─── */
+  p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--parchment);
+    opacity: 0.9;
+    margin-bottom: 1rem;
+  }
+
+  /* ─── IMAGE BLOCK ─── */
+  .img-block { margin: 2.5rem 0; position: relative; }
+  .img-block img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.65) sepia(0.25);
+  }
+  .img-block img.tall { height: 500px; }
+  .img-caption {
+    background: var(--ash);
+    border-left: 3px solid var(--gold);
+    padding: 0.6rem 1.2rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.1rem;
+    color: var(--mist);
+    text-transform: uppercase;
+  }
+
+  /* ─── DOUBLE IMAGE ─── */
+  .img-duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin: 2.5rem 0;
+  }
+  .img-duo img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    filter: brightness(0.6) sepia(0.25);
+  }
+  .img-duo .img-caption { grid-column: 1/-1; }
+  @media (max-width: 600px) { .img-duo { grid-template-columns: 1fr; } }
+
+  /* ─── PULL QUOTE ─── */
+  .pull-quote {
+    border-left: 4px solid var(--gold);
+    padding: 1.2rem 1.8rem;
+    margin: 2.5rem 0;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--gold-light);
+    background: rgba(201,168,76,0.05);
+    position: relative;
+  }
+  .pull-quote::before {
+    content: '"';
+    position: absolute;
+    top: -1rem;
+    left: 1rem;
+    font-size: 5rem;
+    color: var(--gold-dark);
+    font-family: Georgia, serif;
+    line-height: 1;
+    opacity: 0.4;
+  }
+  .quote-attr {
+    display: block;
+    font-size: 0.8rem;
+    font-style: normal;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.1rem;
+    color: var(--mist);
+    margin-top: 0.8rem;
+  }
+
+  /* ─── INFO / WARNING BOXES ─── */
+  .info-box {
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-left: 4px solid var(--gold);
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .info-box-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.2rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .info-box p { font-size: 0.93rem; opacity: 0.85; margin-bottom: 0.3rem; }
+  .warning-box {
+    background: rgba(139,26,26,0.1);
+    border: 1px solid rgba(139,26,26,0.4);
+    border-left: 4px solid var(--crimson);
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .warning-box .info-box-title { color: #e57373; }
+  .prophecy-box {
+    background: rgba(74,26,106,0.12);
+    border: 1px solid rgba(150,80,200,0.35);
+    border-left: 4px solid #9b59d0;
+    padding: 1.4rem 1.8rem;
+    margin: 2rem 0;
+  }
+  .prophecy-box .info-box-title { color: #c39de0; }
+  .prophecy-text {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: #d4b8f0;
+    line-height: 1.9;
+  }
+
+  /* ─── STAT BLOCK (character) ─── */
+  .stat-block {
+    background: var(--ash);
+    border: 2px solid var(--gold-dark);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    position: relative;
+  }
+  .stat-block::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(201,168,76,0.18);
+    pointer-events: none;
+  }
+  .stat-block-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.05rem;
+    color: var(--gold-light);
+    margin-bottom: 0.8rem;
+    text-align: center;
+    border-bottom: 1px solid var(--gold-dark);
+    padding-bottom: 0.5rem;
+  }
+  .stat-block-role {
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2rem;
+    color: var(--mist);
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+  }
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    font-size: 0.88rem;
+  }
+  .stat-key {
+    color: var(--mist);
+    font-family: 'Cinzel', serif;
+    font-size: 0.77rem;
+    letter-spacing: 0.05rem;
+  }
+  .stat-val {
+    color: var(--gold-light);
+    font-family: 'Fira Code', monospace;
+    font-size: 0.82rem;
+  }
+  .stat-secret {
+    margin-top: 1rem;
+    padding: 0.8rem;
+    background: rgba(139,26,26,0.15);
+    border: 1px solid rgba(139,26,26,0.3);
+    font-size: 0.88rem;
+    color: #e8a0a0;
+  }
+  .stat-secret strong {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+    color: #c06060;
+  }
+
+  /* ─── FIGURE CARD ─── */
+  .figure-card {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 0;
+    background: var(--ash);
+    border: 1px solid rgba(201,168,76,0.3);
+    margin: 2rem 0;
+    overflow: hidden;
+  }
+  .figure-card-img {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    object-fit: cover;
+    filter: brightness(0.6) sepia(0.3);
+    display: block;
+  }
+  .figure-card-body { padding: 1.8rem; }
+  .figure-card-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    margin-bottom: 0.3rem;
+  }
+  .figure-card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2rem;
+    color: var(--mist);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  @media (max-width: 700px) {
+    .figure-card { grid-template-columns: 1fr; }
+    .figure-card-img { height: 220px; }
+  }
+
+  /* ─── FACTION CARDS ─── */
+  .faction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .faction-card {
+    background: var(--ash);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 1.4rem 1.2rem;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .faction-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .faction-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .faction-card:hover::after { transform: scaleX(1); }
+  .faction-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.05rem;
+  }
+  .faction-desc { font-size: 0.87rem; line-height: 1.55; opacity: 0.8; }
+  .faction-tag {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.62rem;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--gold-dark);
+    color: var(--gold);
+    letter-spacing: 0.08rem;
+  }
+
+  /* ─── LOCATION CARD ─── */
+  .location-card {
+    background: var(--ash);
+    border: 1px solid rgba(201,168,76,0.25);
+    margin: 1.5rem 0;
+    overflow: hidden;
+  }
+  .location-card-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    filter: brightness(0.6) sepia(0.3);
+    display: block;
+  }
+  .location-card-body { padding: 1.2rem 1.5rem; }
+  .location-card-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ─── KINGDOM BANNER ─── */
+  .kingdom-banner {
+    background: linear-gradient(135deg, var(--crimson) 0%, #5a0f0f 50%, var(--ash) 100%);
+    padding: 0.5rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0 1.5rem;
+  }
+  .kingdom-banner-symbol {
+    font-size: 2rem;
+    color: var(--gold);
+  }
+  .kingdom-banner-text { flex: 1; }
+  .kingdom-banner-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    display: block;
+  }
+  .kingdom-banner-sub {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2rem;
+    color: var(--mist);
+    text-transform: uppercase;
+  }
+
+  /* ─── CHAPTER SEPARATOR ─── */
+  .chapter-sep {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: var(--ink);
+    position: relative;
+  }
+  .chapter-sep::before, .chapter-sep::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-dark), transparent);
+  }
+  .chapter-sep::before { top: 1rem; }
+  .chapter-sep::after { bottom: 1rem; }
+  .sep-ornament { font-size: 1.5rem; color: var(--gold); letter-spacing: 1.5rem; }
+
+  /* ─── TAG CHIPS ─── */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0 1.5rem; }
+  .tag {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.68rem;
+    padding: 0.2rem 0.7rem;
+    border: 1px solid var(--gold-dark);
+    color: var(--gold);
+    letter-spacing: 0.05rem;
+  }
+  .tag-red { border-color: rgba(139,26,26,0.6); color: #e57373; }
+  .tag-purple { border-color: rgba(150,80,200,0.5); color: #c39de0; }
+  .tag-green { border-color: rgba(40,120,40,0.5); color: #7dc87d; }
+  .tag-blue { border-color: rgba(41,128,185,0.6); color: #7fb3d3; }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    position: relative;
+    padding: 1rem 0;
+    margin: 2rem 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--gold-dark), var(--gold), var(--gold-dark), transparent);
+  }
+  .timeline-item {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0.8rem 0;
+    align-items: flex-start;
+  }
+  .timeline-dot {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    background: var(--ash);
+    border: 2px solid var(--gold-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.55rem;
+    color: var(--gold);
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2px;
+    line-height: 1.2;
+  }
+  .timeline-dot.major { border-color: var(--gold); background: var(--dragon-dark); }
+  .timeline-dot.crimson { border-color: var(--crimson); }
+  .timeline-content { flex: 1; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(201,168,76,0.1); }
+  .timeline-year {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    color: var(--gold);
+    letter-spacing: 0.1rem;
+    margin-bottom: 0.3rem;
+  }
+  .timeline-event {
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    color: var(--parchment);
+    margin-bottom: 0.4rem;
+  }
+  .timeline-detail { font-size: 0.88rem; opacity: 0.75; line-height: 1.6; }
+
+  /* ─── CONNECTION WEB ─── */
+  .connection-section {
+    background: var(--ink);
+    padding: 3rem 2rem;
+    border: 1px solid rgba(201,168,76,0.15);
+    margin: 3rem 0;
+  }
+  .connection-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .connection-svg-wrapper {
+    overflow-x: auto;
+    text-align: center;
+  }
+  svg.connection-map {
+    max-width: 100%;
+  }
+
+  /* ─── GENEALOGY ─── */
+  .genealogy-wrapper {
+    overflow-x: auto;
+    margin: 2rem 0;
+    padding: 1rem;
+    background: var(--ash);
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+  .gen-tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    min-width: 700px;
+  }
+  .gen-row {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    position: relative;
+    padding: 1rem 0;
+  }
+  .gen-node {
+    background: var(--smoke);
+    border: 1px solid rgba(201,168,76,0.35);
+    padding: 0.6rem 1rem;
+    text-align: center;
+    min-width: 140px;
+    position: relative;
+  }
+  .gen-node.major { border-color: var(--gold); background: var(--ash); }
+  .gen-node.dead { opacity: 0.5; border-style: dashed; }
+  .gen-node.dragon { border-color: #7a1515; background: var(--dragon-dark); }
+  .gen-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .gen-title {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.6rem;
+    color: var(--mist);
+    letter-spacing: 0.05rem;
+    display: block;
+  }
+  .gen-connector {
+    width: 2px;
+    height: 30px;
+    background: linear-gradient(to bottom, var(--gold-dark), transparent);
+    margin: 0 auto;
+  }
+  .gen-h-line {
+    height: 1px;
+    background: var(--gold-dark);
+    position: absolute;
+    top: 0;
+    left: 50%;
+    right: 50%;
+  }
+
+  /* ─── DRAGON BLOCK ─── */
+  .dragon-block {
+    background: linear-gradient(135deg, var(--dragon-dark) 0%, var(--ash) 100%);
+    border: 2px solid var(--dragon-red);
+    padding: 1.8rem;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .dragon-block::before {
+    content: '🐉';
+    position: absolute;
+    right: 1.5rem;
+    top: 1rem;
+    font-size: 4rem;
+    opacity: 0.08;
+  }
+  .dragon-block-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.2rem;
+    color: #e07070;
+    margin-bottom: 0.3rem;
+  }
+  .dragon-block-epithet {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2rem;
+    color: var(--mist);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .dragon-block-desc { font-size: 0.93rem; line-height: 1.7; opacity: 0.88; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    border-top: 3px solid var(--gold-dark);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+  footer .footer-logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  footer p { font-size: 0.85rem; color: var(--mist); opacity: 0.55; margin-bottom: 0.3rem; }
+
+  /* ─── UTILITIES ─── */
+  .text-gold { color: var(--gold-light); }
+  .text-muted { opacity: 0.55; }
+  .mt-2 { margin-top: 2rem; }
+  strong { color: var(--gold-light); }
+  em { color: var(--silver); }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════ COVER ══════════════════════════════════ -->
+<section class="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-overlay"></div>
+  <div class="cover-content">
+    <div class="cover-ornament">⸻ ✦ ⸻</div>
+    <div class="cover-subtitle-top">Herança RPG · Suplemento de Cenário</div>
+    <h1 class="cover-title">
+      AETHORIA
+      <span class="cover-title-accent">Atlas do Mundo Conhecido</span>
+    </h1>
+    <div class="cover-divider"></div>
+    <div class="cover-subtitle">Os Cinco Reinos · O Véu Dracônico · A Era que Terminou</div>
+    <p class="cover-tagline">Antes dos reinos havia os dragões. Depois dos dragões, houve sangue. E do sangue, nasceu tudo o que chamamos de mundo.</p>
+    <div class="cover-badge">Atlas Completo · Uso do Mestre · Herança RPG</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ TOC ══════════════════════════════════ -->
+<section class="toc-section" id="sumario">
+  <div class="toc-inner">
+    <div class="toc-header">
+      <h2>Índice do Atlas</h2>
+      <p>Navegação por Capítulos e Seções</p>
+    </div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#introducao"><span class="toc-num">I</span><span class="toc-text">O Mundo: Aethoria</span><span class="toc-sub">Cosmologia</span><span class="toc-arrow">→</span></a>
+      <a class="toc-item" href="#timeline"><span class="toc-num">II</span><span class="toc-text">Linha do Tempo</span><span class="toc-sub">História</span><span class="toc-arrow">→</span></a>
+      <a class="toc-item" href="#profecias"><span class="toc-num">III</span><span class="toc-text">As Duas Profecias</span><span class="toc-sub">Destino</span><span class="toc-arrow">→</span></a>
+      <a class="toc-item" href="#karath"><span class="toc-num">IV</span><span class="toc-text">Reino de Karath</span><span class="toc-sub">Norte</span><span class="toc-arrow">→</span></a>
+      <a class="toc-item" href="#solendria"><span class="toc-num">V</span><span class="toc-text">Reino de Solendria</span><span class="toc-sub">Leste</span><span class="toc-arrow">→</span></a>
+      <a class="toc-item" href="#mirova"><span class="toc-num">VI</span><span class="toc-text">Reino de Mirova</span><span class="toc-sub">Sul</span><span class="toc-arrow">→</span></a>
+      <a class="toc-item" href="#veshar"><span class="toc-num">VII</span><span class="toc-text">Reino de Veshar</span><span class="toc-sub">Oeste</span><span class="toc-arrow">→</span></a>
+      <a class="toc-item" href="#thornwall"><span class="toc-num">VIII</span><span class="toc-text">Reino de Thornwall</span><span class="toc-sub">Centro</span><span class="toc-arrow">→</span></a>
+      <a class="toc-item" href="#dragoes"><span class="toc-num">IX</span><span class="toc-text">O Reino dos Dragões</span><span class="toc-sub">O Que Foi</span><span class="toc-arrow">→</span></a>
+      <a class="toc-item" href="#veldran"><span class="toc-num">X</span><span class="toc-text">Veldran — Cidade Livre</span><span class="toc-sub">Neutro</span><span class="toc-arrow">→</span></a>
+      <a class="toc-item" href="#conexoes"><span class="toc-num">✦</span><span class="toc-text">Teia de Conexões</span><span class="toc-sub">Tensões</span><span class="toc-arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ INTRODUÇÃO ══════════════════════════════════ -->
+<section class="chapter-section" id="introducao">
+  <div class="chapter-hero">
+    <div class="chapter-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1800&q=85')"></div>
+    <div class="chapter-hero-overlay"></div>
+    <div class="chapter-hero-content">
+      <div class="chapter-label">Capítulo I</div>
+      <h2 class="chapter-title">O Mundo: Aethoria</h2>
+      <p class="chapter-desc">Um mundo marcado por cicatrizes invisíveis e heranças que ninguém pediu</p>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="img-block">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=85" alt="Aethoria — o mundo conhecido">
+      <div class="img-caption">🌍 Aethoria — onde dragões deixaram suas marcas na própria terra</div>
+    </div>
+
+    <p>Aethoria é um mundo marcado por cicatrizes invisíveis. Em seu passado distante, dragões dominavam os céus e as civilizações mortais existiam apenas nas frestas que os grandes wyrmns permitiam. Quando a Era dos Dragões terminou — de forma violenta e inexplicada — os mortais herdaram um mundo rico em magia residual, ruínas antigas e segredos enterrados sob cada colina e caverna.</p>
+
+    <p>Hoje, cinco grandes reinos disputam terras, poder e legitimidade. Cada um reivindica herança dos tempos antigos. Cada um esconde algo que preferia que os outros não soubessem. E ao centro de todas as disputas, a Cidade Livre de Veldran permanece neutra — ou finge permanecer.</p>
+
+    <div class="pull-quote">
+      Antes dos reinos havia os dragões. Depois dos dragões, houve sangue. E do sangue, nasceu tudo o que chamamos de mundo.
+      <span class="quote-attr">— Manuscrito de Valdris, Cronista da Ordem Cinza</span>
+    </div>
+
+    <h2 class="section-title">Cosmologia e Magia</h2>
+    <p>A magia em Aethoria flui através de linhas invisíveis chamadas <strong>Veios Dracônicos</strong> — correntes de energia que os dragões deixaram ao se mover pelo mundo por milênios. Magos aprendem a acessar essas linhas; os mais talentosos podem senti-las sem treinamento algum, e os raros portadores de <strong>Sangue Desperto</strong> conseguem invocar magia instintivamente.</p>
+
+    <p>Há cinco escolas de magia amplamente reconhecidas, cada uma ligada informalmente a um dos reinos. A <strong>sexta escola — Nigromancia</strong> — é proibida em todos os reinos, mas praticada em segredo em todos eles. Uma sétima escola, a Magia do Limiar, existe apenas em textos antigos e na Academia Aberta de Veldran.</p>
+
+    <div class="faction-grid">
+      <div class="faction-card">
+        <div class="faction-name">Evocação</div>
+        <p class="faction-desc">A escola do fogo e da força direta. Dominante em Karath.</p>
+        <span class="faction-tag">KARATH</span>
+      </div>
+      <div class="faction-card">
+        <div class="faction-name">Abjuração</div>
+        <p class="faction-desc">Proteção, barreiras e purificação. Escola da fé de Solendria.</p>
+        <span class="faction-tag">SOLENDRIA</span>
+      </div>
+      <div class="faction-card">
+        <div class="faction-name">Transmutação</div>
+        <p class="faction-desc">Transformação da matéria e da vida. Arte prática de Mirova.</p>
+        <span class="faction-tag">MIROVA</span>
+      </div>
+      <div class="faction-card">
+        <div class="faction-name">Ilusão</div>
+        <p class="faction-desc">Engano, aparência e identidade. Domínio absoluto de Veshar.</p>
+        <span class="faction-tag">VESHAR</span>
+      </div>
+      <div class="faction-card">
+        <div class="faction-name">Adivinhação</div>
+        <p class="faction-desc">Visão, memória e os ecos do passado. Thornwall acima de todos.</p>
+        <span class="faction-tag">THORNWALL</span>
+      </div>
+      <div class="faction-card">
+        <div class="faction-name">Magia Dracônica</div>
+        <p class="faction-desc">Poder herdado do sangue dos dragões. Rara, instável, perigosa.</p>
+        <span class="faction-tag tag-red">SANGUE DESPERTO</span>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <div class="info-box-title">Sangue Desperto — Regra do Sistema</div>
+      <p>Personagens com Sangue Desperto recebem <strong>+1 Defesa Mágica</strong>, percebem Veios Dracônicos naturalmente e podem acessar uma memória dracônica por sessão. Portadores de Sangue Ativo têm acesso à escola Dracônica: dano com <code>+MA_INT</code> adicional, mas atraem atenção de além do Véu.</p>
+    </div>
+  </div>
+</section>
+
+<div class="chapter-sep"><span class="sep-ornament">— ✦ —</span></div>
+
+<!-- ══════════════════════════════════ TIMELINE ══════════════════════════════════ -->
+<section class="chapter-section" id="timeline">
+  <div class="chapter-hero">
+    <div class="chapter-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1519074069444-1ba4fff66d16?w=1800&q=85')"></div>
+    <div class="chapter-hero-overlay"></div>
+    <div class="chapter-hero-content">
+      <div class="chapter-label">Capítulo II</div>
+      <h2 class="chapter-title">Linha do Tempo</h2>
+      <p class="chapter-desc">Da Era dos Dragões ao Presente Frágil</p>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot major">ERA ∞</div>
+        <div class="timeline-content">
+          <div class="timeline-year">Idade Primordial — Sem Datação</div>
+          <div class="timeline-event">A Era dos Dragões</div>
+          <p class="timeline-detail">Dragões dominam Aethoria. Os mortais existem nas margens. Os Veios Dracônicos são tão ativos que magia flui sem esforço em qualquer local. Civilizações mortais florescem somente onde os dragões permitem — como jardins cultivados por seres que não precisam do jardim.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot crimson">A.D. −50</div>
+        <div class="timeline-content">
+          <div class="timeline-year">Cinquenta Anos antes do Grande Silêncio</div>
+          <div class="timeline-event">O Presságio</div>
+          <p class="timeline-detail">Dragões adultos começam a se retirar de territórios habitados. Registros antigos (descobertos posteriormente em Thornwall) indicam reuniões em locais remotos. Nenhum mortal foi convidado. Nenhum sobreviveu para relatar o conteúdo.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot major">A.D. 0</div>
+        <div class="timeline-content">
+          <div class="timeline-year">O Grande Silêncio — Ano Zero</div>
+          <div class="timeline-event">Os Dragões Desaparecem</div>
+          <p class="timeline-detail">Em aproximadamente 50 anos, todos os dragões adultos de Aethoria desaparecem. Sem batalhas. Sem cadáveres. Sem explicação. Os Veios Dracônicos pulsam uma vez, violentamente, e então estabilizam num padrão diferente — como se fossem alimentados por uma nova fonte. Os dragões jovens, sem orientação adulta, morrem nas décadas seguintes.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">A.D. 100</div>
+        <div class="timeline-content">
+          <div class="timeline-year">Cem Anos Após o Silêncio</div>
+          <div class="timeline-event">A Expansão Mortal</div>
+          <p class="timeline-detail">Sem os dragões, civilizações mortais expandem rapidamente. As primeiras cidades permanentes são construídas. Os Veios Dracônicos são descobertos por acadêmicos — a magia se torna uma disciplina estudada em vez de um dom acidental.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">A.D. 380</div>
+        <div class="timeline-content">
+          <div class="timeline-year">Trezentos e oitenta anos após</div>
+          <div class="timeline-event">Fundação de Karath</div>
+          <p class="timeline-detail">A Casa Varek conquista a Fortaleza de Cinzas Vermelhas — construída sobre uma antiga estrutura dracônica. O primeiro Rei de Karath senta num trono feito de osso de dragão petrificado. Começa a mais longa dinastia contínua de Aethoria.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">A.D. 420</div>
+        <div class="timeline-content">
+          <div class="timeline-year">Quarenta anos após Karath</div>
+          <div class="timeline-event">Fundação de Solendria e Thornwall</div>
+          <p class="timeline-detail">As duas potências do leste e centro se formalizam quase simultaneamente. Solendria nasce da união de três ordens religiosas rivais que decidem que um inimigo comum (Karath) é mais perigoso que suas diferenças teológicas. Thornwall nasce mais lentamente, da acumulação de conhecimento e memória institucional.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">A.D. 610</div>
+        <div class="timeline-content">
+          <div class="timeline-year">Seiscentos e dez anos após</div>
+          <div class="timeline-event">Fundação de Veshar</div>
+          <p class="timeline-detail">Veshar emerge não de conquista ou aliança, mas de um vácuo de poder no oeste. A tradição oral atribui a fundação a "uma mulher que sabia demais" — possivelmente a primeira instância registrada de alguém que seria identificado séculos depois como Zara Veth.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">A.D. 1020</div>
+        <div class="timeline-content">
+          <div class="timeline-year">Mil e vinte anos após</div>
+          <div class="timeline-event">Fundação de Mirova</div>
+          <p class="timeline-detail">A mais jovem das cinco grandes nações nasce da aliança improvável entre Marinhos, Campesinos e Arborinos. A tensão entre as três culturas fundadoras nunca se resolveu completamente — ela apenas encontrou uma estrutura para existir dentro.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot major">A.D. 1140</div>
+        <div class="timeline-content">
+          <div class="timeline-year">Mil e cento e quarenta anos após</div>
+          <div class="timeline-event">Fundação de Veldran e o Tratado das Seis Nações</div>
+          <p class="timeline-detail">Os cinco reinos (e um sexto que desapareceu em circunstâncias nunca explicadas) assinam o Tratado de Neutralidade que cria Veldran como cidade livre. É o único momento na história de Aethoria em que todos os poderes concordaram em algo voluntariamente.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot crimson">A.D. 1180</div>
+        <div class="timeline-content">
+          <div class="timeline-year">Quarenta anos após Veldran</div>
+          <div class="timeline-event">O Sexto Reino Desaparece</div>
+          <p class="timeline-detail">O signatário misterioso do Tratado de Veldran deixa de existir. Não há registros de batalhas, desastres ou migrações. Seus cidadãos, suas cidades, sua história — apagados. Os outros cinco reinos não investigaram. Thornwall tem registros sobre a investigação que nunca realizaram.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">A.D. 1290</div>
+        <div class="timeline-content">
+          <div class="timeline-year">Há 70 anos</div>
+          <div class="timeline-event">O Primeiro Selo Profanado</div>
+          <p class="timeline-detail">Mineradores de Karath rompem inadvertidamente o Primeiro Selo nas profundezas das Minas de Valdros. Não sabendo o que fizeram, selam o nível e não falam sobre o que viram. O Archimago Serath descobre o que aconteceu 30 anos depois, através do dragão adormecido que eles acordaram brevemente.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">A.D. 1320</div>
+        <div class="timeline-content">
+          <div class="timeline-year">Há 40 anos</div>
+          <div class="timeline-event">O Segundo Selo Profanado</div>
+          <p class="timeline-detail">A expansão da catedral de Aeloria em Solendria danifica o Segundo Selo enterrado sob seus alicerces. Nenhum arquiteto ou sacerdote percebeu. O Sumo Sacerdote Alderon descobriu e interpretou como um sinal favorável de seu deus. Ele estava errado sobre a fonte.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot crimson">A.D. 1355</div>
+        <div class="timeline-content">
+          <div class="timeline-year">Há 5 anos</div>
+          <div class="timeline-event">O Terceiro Selo — Localização Desconhecida</div>
+          <p class="timeline-detail">O Ancião-Mor Theron de Thornwall sabe que um terceiro selo foi rompido. Ele não disse a ninguém a localização. Não por segredo — mas porque, segundo os textos antigos, revelar a localização dos selos é o gatilho que acelera o rompimento dos restantes.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot major">HOJE</div>
+        <div class="timeline-content">
+          <div class="timeline-year">O Presente</div>
+          <div class="timeline-event">Três Selos Rompidos. Quatro Restam.</div>
+          <p class="timeline-detail">A magia se comporta de forma errática em certas regiões. Mortos não descansam adequadamente. Criaturas de origem desconhecida aparecem em áreas remotas. Os dragões dormentes têm pesadelos que se manifestam como tremores. E em algum lugar do mundo, o portador do Sangue Desperto ainda não sabe o que é.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="chapter-sep"><span class="sep-ornament">— ✦ —</span></div>
+
+<!-- ══════════════════════════════════ PROFECIAS ══════════════════════════════════ -->
+<section class="chapter-section" id="profecias">
+  <div class="chapter-hero">
+    <div class="chapter-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1534447677768-be436bb09401?w=1800&q=85')"></div>
+    <div class="chapter-hero-overlay"></div>
+    <div class="chapter-hero-content">
+      <div class="chapter-label">Capítulo III</div>
+      <h2 class="chapter-title">As Duas Profecias</h2>
+      <p class="chapter-desc">O destino bifurcado de Aethoria — esperança e colapso, escritos no mesmo pergaminho</p>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <p>Em Aethoria existem inúmeras profecias, visões e presságios — mas duas se destacam por serem reconhecidas em todos os cinco reinos. Estudiosos debatem se são a mesma profecia vista por ângulos opostos, ou se descrevem futuros que não podem coexistir. Ambos estão errados: as duas são verdadeiras, e qual será cumprida primeiro depende de escolhas que ainda não foram feitas.</p>
+
+    <div class="img-duo">
+      <img src="https://images.unsplash.com/photo-1559825481-12a05cc00344?w=800&q=85" alt="Profecia da Luz">
+      <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&q=85" alt="Profecia das Trevas">
+      <div class="img-caption">✦ As duas profecias — esperança que une e colapso que liberta o que foi selado</div>
+    </div>
+
+    <h2 class="section-title">A Profecia do Sangue Desperto</h2>
+    <div class="tag-row">
+      <span class="tag tag-green">PROFECIA DA ESPERANÇA</span>
+      <span class="tag">REUNIFICAÇÃO</span>
+      <span class="tag">O ESCOLHIDO</span>
+    </div>
+
+    <div class="prophecy-box">
+      <div class="info-box-title">✦ Texto Original — Pergaminho de Valdris</div>
+      <p class="prophecy-text">Quando o sétimo dragão abrir os olhos sob a pedra, aquele que carrega sangue de dois mundos irá erguer o que foi partido. Não com espada, mas com a voz que o fogo ensinou. Os cinco tronos dobrarão os joelhos ou serão cinza.</p>
+    </div>
+
+    <p>A promessa da profecia é a seguinte: os cinco reinos serão eventualmente unidos não pela conquista, mas por uma presença que todos reconhecerão como legítima — algo que o mundo perdeu quando os dragões desapareceram. A era de guerra constante terminará. A magia fluirá mais livremente.</p>
+
+    <div class="info-box">
+      <div class="info-box-title">Interpretação dos Estudiosos</div>
+      <p>O "sangue de dois mundos" é interpretado como alguém nascido de linhagem humana comum e de um portador de Sangue Dracônico. O "sétimo dragão" refere-se a Varaximor — o mais antigo dos dragões dormentes, que os textos de Thornwall descrevem como o sétimo a resistir ao Grande Sacrifício.</p>
+      <p>A busca pelo Escolhido já causou mais guerras do que preveniu. Cada rei, em algum momento, se perguntou em silêncio se era ele mesmo.</p>
+    </div>
+
+    <h2 class="section-title">A Profecia do Véu Rasgado</h2>
+    <div class="tag-row">
+      <span class="tag tag-red">PROFECIA DO COLAPSO</span>
+      <span class="tag tag-red">O QUE ESTÁ ALÉM</span>
+      <span class="tag tag-red">OS SETE SELOS</span>
+    </div>
+
+    <div class="warning-box">
+      <div class="info-box-title">⚠ Texto Original — Fragmento sem Autoria</div>
+      <p style="font-style:italic; color:#e8c0c0; font-size:1.05rem; line-height:1.9;">O que foi selado voltará quando o último guardião esquecer seu nome. Sete selos, sete reis, sete traições. O Véu entre os mundos não foi construído para durar para sempre — foi construído para durar o suficiente. O suficiente já passou.</p>
+    </div>
+
+    <p>A teoria mais aceita entre os poucos eruditos que a estudam: quando os dragões desapareceram, eles não foram extintos. Eles se tornaram o Véu — a barreira entre Aethoria e o que havia além dela. O que está do outro lado é chamado de formas diferentes nos textos: <strong>O Vazio Faminto, O Que Sonha, A Ausência com Dentes</strong>.</p>
+
+    <p>Os Veios Dracônicos que alimentam toda a magia do mundo são literalmente os dragões, diluídos em energia pura, sustentando a barreira pelo poder de suas formas transformadas. Três dos sete selos já foram rompidos. Quatro restam.</p>
+
+    <div class="info-box">
+      <div class="info-box-title">Os Sete Selos — Status Atual</div>
+      <p><strong style="color:#e57373;">Rompido</strong> — Minas de Valdros, Karath (há ~70 anos)</p>
+      <p><strong style="color:#e57373;">Rompido</strong> — Alicerces da Catedral de Aeloria, Solendria (há ~40 anos)</p>
+      <p><strong style="color:#e57373;">Rompido</strong> — Localização conhecida apenas por Theron de Thornwall (há ~5 anos)</p>
+      <p><strong style="color:#7dc87d;">Intacto</strong> — Quatro selos restantes. Localizações em debate entre os Videntores.</p>
+    </div>
+  </div>
+</section>
+
+<div class="chapter-sep"><span class="sep-ornament">— ✦ —</span></div>
+
+<!-- ══════════════════════════════════ KARATH ══════════════════════════════════ -->
+<section class="chapter-section" id="karath">
+  <div class="chapter-hero">
+    <div class="chapter-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=1800&q=85')"></div>
+    <div class="chapter-hero-overlay"></div>
+    <div class="chapter-hero-content">
+      <div class="chapter-label">Capítulo IV · O Norte</div>
+      <h2 class="chapter-title">Reino de Karath</h2>
+      <p class="chapter-desc">O Trono de Ferro e Chama — onde poder se ganha com sangue e fogo</p>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="kingdom-banner">
+      <div class="kingdom-banner-symbol">🔥</div>
+      <div class="kingdom-banner-text">
+        <span class="kingdom-banner-name">Karath</span>
+        <span class="kingdom-banner-sub">O Trono de Ferro e Chama · Norte de Aethoria · Casa Varek</span>
+      </div>
+    </div>
+
+    <p>Karath é o reino mais antigo dos cinco — ou ao menos o que mais insiste nisso. Construído sobre as ruínas de uma fortaleza dracônica que os primeiros reis conquistaram por força e astúcia, Karath tem em seu DNA institucional a crença de que poder se ganha, não se herda. Esta filosofia não impediu que uma única família — a <strong>Casa Varek</strong> — controlasse o Trono de Ferro por seis gerações.</p>
+
+    <p>O território é implacável: invernos longos, montanhas que bloqueiam o sul, florestas antigas ao norte onde coisas antigas ainda habitam. Os karathianos são endurecidos, pragmáticos e orgulhosos. Preferem negociações honestas a jogos políticos — o que na prática significa que não se dão bem com nenhum dos outros reinos.</p>
+
+    <div class="img-block">
+      <img src="https://i.pinimg.com/736x/ad/b7/f8/adb7f8d9fcb79fd366f82a179a1b0617.jpg">
+      <div class="img-caption">🏰 A Fortaleza de Cinzas Vermelhas — capital de Karath, erguida sobre ossos de dragão</div>
+    </div>
+
+    <h2 class="section-title">Figuras de Poder</h2>
+
+    <div class="figure-card">
+      <img class="figure-card-img" src="https://i.pinimg.com/1200x/35/c7/35/35c73574f25ba517dafcc501b66f1223.jpg" alt="Rei Aldric Varek IV">
+      <div class="figure-card-body">
+        <div class="figure-card-name">Rei Aldric Varek IV</div>
+        <div class="figure-card-title">O Rei das Chamas Frias · 54 anos · 23 anos no poder</div>
+        <p>Começou como general e pensa como um. Sua reputação é de brutalidade justa — pune com severidade, raramente com crueldade. O povo o respeita sem necessariamente gostar dele.</p>
+        <div class="stat-block" style="margin-top:1rem;">
+          <div class="stat-row"><span class="stat-key">Atributos</span><span class="stat-val">FOR 16 · DES 12 · INT 14 · CAR 13 · SAB 15</span></div>
+          <div class="stat-row"><span class="stat-key">Papel</span><span class="stat-val">Rei de Karath · Casa Varek</span></div>
+          <div class="stat-secret"><strong>Segredo</strong> Aldric está morrendo. Uma maldição contraída em batalha consome sua força. Tem no máximo dois anos. E não escolheu seu sucessor. Acredita ser o portador da Profecia do Sangue Desperto — e teme estar errado.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <img class="figure-card-img" src="https://i.pinimg.com/736x/d3/69/25/d369254f6625f60030b83d5f83c6f81e.jpg" alt="General Mira Varek">
+      <div class="figure-card-body">
+        <div class="figure-card-name">General Mira Varek</div>
+        <div class="figure-card-title">A Filha que Não Foi Escolhida · 34 anos</div>
+        <p>Sobrinha do rei, comandou três campanhas militares bem-sucedidas antes dos 30 anos. É amplamente considerada a militar mais talentosa de Karath. Direta ao ponto da grosseria e genuinamente não quer o trono — o que a torna exatamente o tipo de pessoa que outros querem colocar no trono.</p>
+        <div class="stat-block" style="margin-top:1rem;">
+          <div class="stat-row"><span class="stat-key">Atributos</span><span class="stat-val">FOR 18 · DES 16 · INT 14 · CAR 12 · SAB 14</span></div>
+          <div class="stat-secret"><strong>Segredo</strong> Mira sabe da doença do rei. Está construindo alianças para uma guerra civil que acredita ser inevitável após a morte dele.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <img class="figure-card-img" src="https://i.pinimg.com/736x/e1/6c/7c/e16c7c0da335a052f1b1a0d74d60689b.jpg" alt="Archimago Serath">
+      <div class="figure-card-body">
+        <div class="figure-card-name">Archimago Serath</div>
+        <div class="figure-card-title">O Conselheiro de Cinzas · Idade Incerta</div>
+        <p>Aparenta 60 anos, mas registros indicam que já era conselheiro 90 anos atrás. Ninguém pergunta diretamente. É o maior especialista vivo nos Veios Dracônicos — o que o torna um perigo que nenhum rei jamais pôde eliminar.</p>
+        <div class="stat-block" style="margin-top:1rem;">
+          <div class="stat-row"><span class="stat-key">Atributos</span><span class="stat-val">FOR 8 · DES 10 · INT 25 · CAR 14 · SAB 22</span></div>
+          <div class="stat-secret"><strong>Segredo</strong> Serath não serve a Karath. Serve aos Veios. Está monitorando os selos — e recebe mensagens do dragão adormecido Varaximor através dos sonhos.</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Facções de Karath</h2>
+    <div class="faction-grid">
+      <div class="faction-card">
+        <div class="faction-name">Casa Varek</div>
+        <p class="faction-desc">Governa formalmente — mas internamente dividida entre quatro linhas colaterais que disputarão o trono após a morte de Aldric.</p>
+        <span class="faction-tag">PODER FORMAL</span>
+      </div>
+      <div class="faction-card">
+        <div class="faction-name">A Ordem das Chamas</div>
+        <p class="faction-desc">Escola mágica especializada em Evocação. Leais ao rei em teoria, ao Archimago Serath na prática.</p>
+        <span class="faction-tag">MAGIA</span>
+      </div>
+      <div class="faction-card">
+        <div class="faction-name">Os Dentes de Ferro</div>
+        <p class="faction-desc">Guerreiros de elite submetidos a ritual de endurecimento. Leais ao trono, não à família que o ocupa.</p>
+        <span class="faction-tag">MILITAR</span>
+      </div>
+      <div class="faction-card">
+        <div class="faction-name">Guardiões da Floresta Negra</div>
+        <p class="faction-desc">Ordem semi-independente que protege o norte das criaturas antigas. Populares com o povo, suspeitos para a corte.</p>
+        <span class="faction-tag">FRONTEIRA</span>
+      </div>
+      <div class="faction-card">
+        <div class="faction-name">Irmandade Silenciosa</div>
+        <p class="faction-desc">Rede de espiões e assassinos que teoricamente serve ao rei — mas tem agenda própria há gerações.</p>
+        <span class="faction-tag tag-red">SOMBRAS</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">Locais Notáveis</h2>
+    <div class="img-duo">
+      <img src="https://i.pinimg.com/736x/89/26/84/892684b6ade9ddcac910e836bbd1cdde.jpg" alt="Floresta Negra">
+      <img src="https://i.pinimg.com/736x/0d/2c/3d/0d2c3dd8f747ef6d83262cf4b9fa267c.jpg" alt="Minas de Valdros">
+    </div>
+
+    <div class="location-card">
+      <div class="location-card-body">
+        <div class="location-card-name">🏰 Fortaleza de Cinzas Vermelhas</div>
+        <p>A capital e fortaleza do reino. Construída sobre as fundações da antiga estrutura dracônica, seus corredores mais profundos ainda exibem marcas de garras de dragão e paredes fundidas por fogo antigo. O trono em si é feito de osso de dragão petrificado.</p>
+      </div>
+    </div>
+    <div class="location-card">
+      <div class="location-card-body">
+        <div class="location-card-name">🌲 A Floresta Negra</div>
+        <p>A região mais perigosa de Karath. As árvores crescem retorcidas ao redor de Veios Dracônicos superativos. Criaturas que não deveriam existir habitam suas profundezas. No centro da floresta dorme <strong>Ezurath, a Cinzenta</strong> — e seus sonhos infiltram as mentes dos que ficam tempo demais.</p>
+        <div class="tag-row"><span class="tag tag-red">DRAGÃO ADORMECIDO</span><span class="tag">VEIOS ATIVOS</span><span class="tag tag-red">PERIGO EXTREMO</span></div>
+      </div>
+    </div>
+    <div class="location-card">
+      <div class="location-card-body">
+        <div class="location-card-name">⛏ As Minas de Valdros</div>
+        <p>Principal fonte de riqueza de Karath e local do Primeiro Selo rompido. Os mineradores extraem <em>Pedra de Veia</em> — mineral que concentra energia mágica. Os níveis mais profundos foram selados. Varaximor, o Escarlate, dorme nas pedras.</p>
+        <div class="tag-row"><span class="tag tag-red">PRIMEIRO SELO ROMPIDO</span><span class="tag tag-red">VARAXIMOR</span></div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Religião: O Culto da Chama Eterna</h2>
+    <p>Os karathianos veneram o fogo não como um elemento, mas como a força primordial que existia antes dos dragões. A Chama Eterna é ao mesmo tempo criadora e destruidora. Os sacerdotes — chamados <strong>Ignítores</strong> — realizam rituais de purificação pelo fogo, e a magia sagrada da religião é essencialmente Evocação com nomenclatura religiosa.</p>
+  </div>
+</section>
+
+<div class="chapter-sep"><span class="sep-ornament">— ✦ —</span></div>
+
+<!-- ══════════════════════════════════ SOLENDRIA ══════════════════════════════════ -->
+<section class="chapter-section" id="solendria">
+  <div class="chapter-hero">
+    <div class="chapter-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1548625149-720f78530e0c?w=1800&q=85')"></div>
+    <div class="chapter-hero-overlay"></div>
+    <div class="chapter-hero-content">
+      <div class="chapter-label">Capítulo V · O Leste</div>
+      <h2 class="chapter-title">Reino de Solendria</h2>
+      <p class="chapter-desc">O Trono de Luz e Ordem — o reino mais hipócrita que jamais se acreditou virtuoso</p>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="kingdom-banner">
+      <div class="kingdom-banner-symbol">☀</div>
+      <div class="kingdom-banner-text">
+        <span class="kingdom-banner-name">Solendria</span>
+        <span class="kingdom-banner-sub">O Trono de Luz e Ordem · Leste de Aethoria · Governo Dual</span>
+      </div>
+    </div>
+
+    <p>Se Karath é o punho, Solendria é a testa. O reino do leste é a maior potência acadêmica e religiosa de Aethoria. Também é o reino mais hipócrita, embora nenhum solendrio admitiria isso jamais.</p>
+    <p>Solendria é governada por um sistema dual: um monarca hereditário e um <strong>Conselho Sacro</strong> formado pelos líderes das três maiores ordens religiosas. Em teoria, são poderes que se equilibram. Na prática, é uma guerra fria constante travada através de leis, casamentos e mortes convenientes.</p>
+
+    <div class="img-block">
+      <img src="https://i.pinimg.com/1200x/fb/75/e6/fb75e627583100cada74b81a8719f7a9.jpg" alt="Cidade-Catedral de Aeloria">
+      <div class="img-caption">⛪ Aeloria — a Cidade-Catedral em construção permanente há 300 anos, erguida sobre A Ferida</div>
+    </div>
+
+    <h2 class="section-title">Figuras de Poder</h2>
+
+    <div class="figure-card">
+      <img class="figure-card-img" src="https://i.pinimg.com/736x/b9/b6/cf/b9b6cfd0f433d8f071c8e7cf8baa7708.jpg" alt="Rainha Lysara III">
+      <div class="figure-card-body">
+        <div class="figure-card-name">Rainha Lysara III</div>
+        <div class="figure-card-title">A Rainha dos Véus · 42 anos · 15 anos no poder</div>
+        <p>Belíssima, inteligente e absolutamente implacável por baixo de cada camada de graça. Aprendeu política com a mãe que a tentou envenenar três vezes antes de morrer em circunstâncias convenientes. Mantém três conjuntos de aliados que não sabem dos outros dois.</p>
+        <div class="stat-block" style="margin-top:1rem;">
+          <div class="stat-row"><span class="stat-key">Atributos</span><span class="stat-val">FOR 10 · DES 14 · INT 17 · CAR 20 · SAB 16</span></div>
+          <div class="stat-secret"><strong>Segredo</strong> Lysara descobriu que os líderes do Conselho Sacro sabem algo sobre a Profecia do Véu Rasgado que escondem de todos. Está tentando desfazer o poder do Conselho completamente.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <img class="figure-card-img" src="https://i.pinimg.com/736x/a8/75/c6/a875c61d86e713d219053240f85e6675.jpg" alt="Sumo Sacerdote Alderon">
+      <div class="figure-card-body">
+        <div class="figure-card-name">Sumo Sacerdote Alderon</div>
+        <div class="figure-card-title">O Velho que Sabe Demais · 78 anos</div>
+        <p>O mais influente do Conselho Sacro. É genuinamente devoto — o que o torna mais perigoso que um hipócrita, porque suas ações têm a coerência da fé verdadeira. Acredita que a Profecia do Véu Rasgado descreve o Julgamento Final de seu deus, e que é seu dever garantir que o Véu rasguem no momento certo.</p>
+        <div class="stat-block" style="margin-top:1rem;">
+          <div class="stat-row"><span class="stat-key">Atributos</span><span class="stat-val">FOR 9 · DES 10 · INT 16 · CAR 18 · SAB 24</span></div>
+          <div class="stat-secret"><strong>Segredo Crítico</strong> Alderon se comunica com algo do outro lado do Véu há décadas. Acredita ser seu deus. Não é.</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Facções de Solendria</h2>
+    <div class="faction-grid">
+      <div class="faction-card">
+        <div class="faction-name">Corte de Cristal</div>
+        <p class="faction-desc">O aparato político da Rainha. Competente e dedicado — sem perguntar sobre as agendas de Lysara.</p>
+        <span class="faction-tag">COROA</span>
+      </div>
+      <div class="faction-card">
+        <div class="faction-name">Conselho Sacro</div>
+        <p class="faction-desc">Três ordens religiosas que dividem o poder espiritual. Concordam em uma coisa: que a Rainha não deveria ter tanto poder.</p>
+        <span class="faction-tag">RELIGIÃO</span>
+      </div>
+      <div class="faction-card">
+        <div class="faction-name">Ordem da Alvorada</div>
+        <p class="faction-desc">Paladinos guerreiros-clérigos — entre os melhores combatentes de Aethoria. Leais ao Conselho Sacro, não à Coroa.</p>
+        <span class="faction-tag">MILITAR</span>
+      </div>
+      <div class="faction-card">
+        <div class="faction-name">Cartógrafos da Verdade</div>
+        <p class="faction-desc">Academia acadêmica que mapeia o mundo. Extraoficialmente: a rede de inteligência mais sofisticada de Aethoria.</p>
+        <span class="faction-tag tag-blue">INTELIGÊNCIA</span>
+      </div>
+      <div class="faction-card">
+        <div class="faction-name">Confraria das Sombras</div>
+        <p class="faction-desc">A facção que ninguém admite existir. A Rainha a usa. O Conselho a usa. Nenhum sabe que o outro também usa.</p>
+        <span class="faction-tag tag-red">SOMBRAS</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">Locais Notáveis</h2>
+    <div class="location-card">
+      <img class="location-card-img" src="https://i.pinimg.com/1200x/fb/75/e6/fb75e627583100cada74b81a8719f7a9.jpg" alt="Cidade-Catedral de Aeloria">
+      <div class="location-card-body">
+        <div class="location-card-name">⛪ Cidade-Catedral de Aeloria</div>
+        <p>A capital e maior cidade de Aethoria. Sua catedral leva 300 anos em construção. O complexo foi construído sobre <em>A Ferida</em> — local onde a barreira entre o plano mortal e o além era naturalmente mais fina. O Segundo Selo foi dano durante a última expansão dos alicerces.</p>
+        <div class="tag-row"><span class="tag tag-red">SEGUNDO SELO ROMPIDO</span><span class="tag">MAIOR CIDADE</span></div>
+      </div>
+    </div>
+    <div class="location-card">
+      <img class="location-card-img" src="https://i.pinimg.com/736x/b1/5f/5d/b15f5d26bbe913ff5d5368a92565dd92.jpg" alt="Biblioteca Perpétua">
+      <div class="location-card-body">
+        <div class="location-card-name">📚 A Biblioteca Perpétua</div>
+        <p>O maior repositório de conhecimento de Aethoria — com seções que se expandem magicamente, uma ala proibida que cresce por conta própria e um bibliotecário-chefe que ninguém recorda ter sido diferente nos últimos 200 anos. Os Cartógrafos têm acesso a seções que não existem nos registros oficiais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="chapter-sep"><span class="sep-ornament">— ✦ —</span></div>
+
+<!-- ══════════════════════════════════ MIROVA ══════════════════════════════════ -->
+<section class="chapter-section" id="mirova">
+  <div class="chapter-hero">
+    <div class="chapter-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=1800&q=85')"></div>
+    <div class="chapter-hero-overlay"></div>
+    <div class="chapter-hero-content">
+      <div class="chapter-label">Capítulo VI · O Sul</div>
+      <h2 class="chapter-title">Reino de Mirova</h2>
+      <p class="chapter-desc">O Trono de Raízes e Maré — três culturas, um reino, mil tensões não resolvidas</p>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="kingdom-banner">
+      <div class="kingdom-banner-symbol">🌊</div>
+      <div class="kingdom-banner-text">
+        <span class="kingdom-banner-name">Mirova</span>
+        <span class="kingdom-banner-sub">O Trono de Raízes e Maré · Sul de Aethoria · Três Culturas Fundadoras</span>
+      </div>
+    </div>
+
+    <p>Mirova é o reino mais jovem dos cinco e, paradoxalmente, o mais rico em culturas diferentes. Fundado há apenas 180 anos por uma aliança improvável entre os <strong>Marinhos da costa</strong>, os <strong>Campesinos do interior</strong> e os <strong>Arborinos das florestas</strong>, Mirova ainda carrega a tensão criativa dessa origem.</p>
+
+    <div class="img-block">
+      <img src="https://i.pinimg.com/736x/53/ac/82/53ac8279bd637f24a89a8eb2c2a68f19.jpg" alt="Porto Velhas, capital de Mirova">
+      <div class="img-caption">🌊 Porto Velhas — capital de Mirova, construída em três níveis que sobem do mar à política</div>
+    </div>
+
+    <h2 class="section-title">Figuras de Poder</h2>
+
+    <div class="figure-card">
+      <img class="figure-card-img" src="https://i.pinimg.com/1200x/4d/7f/86/4d7f86c6c615af71316ed6b27435365c.jpg" alt="Rei Consort Ewan Delvar">
+      <div class="figure-card-body">
+        <div class="figure-card-name">Rei Consort Ewan Delvar</div>
+        <div class="figure-card-title">O Rei que Não Deveria Ser · 38 anos</div>
+        <p>Chegou ao trono por ser casado com a Rainha Tela Delvar — que morreu no parto há seis anos. Genuinamente bom — bondoso, honesto, preocupado com o povo — e completamente inadequado para a política de corte. Seu maior aliado é que ninguém o leva a sério o suficiente para eliminá-lo.</p>
+        <div class="stat-block" style="margin-top:1rem;">
+          <div class="stat-row"><span class="stat-key">Atributos</span><span class="stat-val">FOR 12 · DES 12 · INT 14 · CAR 16 · SAB 18</span></div>
+          <div class="stat-secret"><strong>Ponto cego</strong> Ewan está se tornando dependente do conselho de Nara Oshan, achando que pode confiar nela. Isso é precisamente o erro que ela está explorando.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <img class="figure-card-img" src="https://i.pinimg.com/1200x/9e/a1/2e/9ea12efbb7a541b6d4aedbab6c38a56f.jpg" alt="Conselheira Nara Oshan">
+      <div class="figure-card-body">
+        <div class="figure-card-name">Conselheira-Chefe Nara Oshan</div>
+        <div class="figure-card-title">A Vencida que Ainda Joga · 65 anos</div>
+        <p>A matriarca da família Oshan passou 30 décadas reconstruindo a influência da família após perder o trono. Controla 70% das rotas comerciais marítimas do sul de Aethoria. Tecnicamente apenas uma conselheira. Na prática, o Conselho de Vozes faz o que ela sugere.</p>
+        <div class="stat-block" style="margin-top:1rem;">
+          <div class="stat-row"><span class="stat-key">Atributos</span><span class="stat-val">FOR 9 · DES 12 · INT 19 · CAR 17 · SAB 20</span></div>
+          <div class="stat-secret"><strong>Agenda</strong> Nara quer colocar um Oshan no trono antes de morrer. Está de olho na filha mais velha de Ewan — que demonstra afinidade com magia dracônica incomum para a idade.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <img class="figure-card-img" src="https://i.pinimg.com/1200x/31/eb/8c/31eb8c09e5b0720908fee15efccc2e64.jpg" alt="Druida-Mor Sylvan">
+      <div class="figure-card-body">
+        <div class="figure-card-name">Druida-Mor Sylvan</div>
+        <div class="figure-card-title">A Voz da Floresta · Gênero Fluido · Idade Incerta</div>
+        <p>O líder espiritual dos Arborinos parece ter 40 anos — mas os mais velhos da floresta afirmam conhecê-lo há 80. Suas habilidades de Transmutação transcendem o que qualquer academia ensina. Raramente vai à corte, mas quando vai, reis param para ouvir.</p>
+        <div class="stat-block" style="margin-top:1rem;">
+          <div class="stat-row"><span class="stat-key">Atributos</span><span class="stat-val">FOR 10 · DES 15 · INT 18 · CAR 16 · SAB 25</span></div>
+          <div class="stat-secret"><strong>Segredo</strong> Sylvan ouviu algo nas raízes — uma frequência que não deveria estar lá. Comunica-se com Thessivorn, o dragão adormecido que dorme nas raízes da Floresta Mediana.</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Locais Notáveis</h2>
+    <div class="img-duo">
+      <img src="https://i.pinimg.com/736x/04/6f/d4/046fd42cdf8b90c0a212ce5095b5c970.jpg" alt="Floresta Mediana">
+      <img src="https://i.pinimg.com/1200x/ed/6a/34/ed6a34d97fdc66f2347f5e0936c51d4c.jpg" alt="Ilhas Flutuantes de Velas">
+    </div>
+    <div class="location-card">
+      <div class="location-card-body">
+        <div class="location-card-name">🌲 A Floresta Mediana</div>
+        <p>Território sagrado dos Arborinos — uma floresta de árvores imensas cuja copa nunca foi completamente mapeada. Visitantes relatam desorientação temporal. No centro, dorme <strong>Thessivorn</strong> — o dragão adormecido mais disposto a ajudar e mais atormentado.</p>
+        <div class="tag-row"><span class="tag tag-red">DRAGÃO ADORMECIDO</span><span class="tag tag-green">SAGRADO ARBORINO</span></div>
+      </div>
+    </div>
+    <div class="location-card">
+      <div class="location-card-body">
+        <div class="location-card-name">🏝 Ilhas Flutuantes de Velas</div>
+        <p>Três ilhas que flutuam acima do oceano, sustentadas por Veios Dracônicos subaquáticos muito ativos. A academia dos Transmutadores foi construída em uma delas. A metodologia para chegar até lá é um segredo guardado com seriedade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="chapter-sep"><span class="sep-ornament">— ✦ —</span></div>
+
+<!-- ══════════════════════════════════ VESHAR ══════════════════════════════════ -->
+<section class="chapter-section" id="veshar">
+  <div class="chapter-hero">
+    <div class="chapter-hero-bg" style="background-image:url('https://i.pinimg.com/736x/34/50/e4/3450e4f15344b94f8b4c6103bbfdcebf.jpg')"></div>
+    <div class="chapter-hero-overlay"></div>
+    <div class="chapter-hero-content">
+      <div class="chapter-label">Capítulo VII · O Oeste</div>
+      <h2 class="chapter-title">Reino de Veshar</h2>
+      <p class="chapter-desc">O Trono das Mil Faces — você sabe menos sobre ele quanto mais tenta descobrir</p>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="kingdom-banner">
+      <div class="kingdom-banner-symbol">👁</div>
+      <div class="kingdom-banner-text">
+        <span class="kingdom-banner-name">Veshar</span>
+        <span class="kingdom-banner-sub">O Trono das Mil Faces · Oeste de Aethoria · Informação é Poder</span>
+      </div>
+    </div>
+
+    <p>Veshar é o reino que você sabe menos sobre quanto mais tenta descobrir. Localizado em planaltos enevoados e vales que nunca parecem estar no mesmo lugar quando você os mapeia pela segunda vez, Veshar construiu sua identidade em torno de um único princípio: <strong>informação é o verdadeiro poder</strong>.</p>
+    <p>Enquanto outros reinos constroem exércitos e catedrais, Veshar investe em espiões, illusionistas e em uma cultura de ambiguidade que confunde inimigos. Tem metade do exército de Karath e dois terços da riqueza de Solendria — mas tem três vezes mais segredos que os dois combinados.</p>
+
+    <div class="img-block">
+      <img src="https://i.pinimg.com/736x/4e/61/d7/4e61d7e18786f1248275302f6d81fcf9.jpg" alt="Cidade Névoa — capital de Veshar">
+      <div class="img-caption">🌫 Cidade Névoa — capital de Veshar, onde navegar requer conhecimento local ou um guia que sempre é, em alguma medida, um espião</div>
+    </div>
+
+    <h2 class="section-title">Figuras de Poder</h2>
+
+    <div class="figure-card">
+      <img class="figure-card-img" src="https://i.pinimg.com/736x/a1/f9/5f/a1f95f708e90aa2305808c9858db6665.jpg" alt="Zara Veth">
+      <div class="figure-card-body">
+        <div class="figure-card-name">Zara Veth</div>
+        <div class="figure-card-title">A Senhora das Vésperas e das Mentiras · Aparenta 35 anos</div>
+        <p>Ninguém sabe sua idade real. Ela aparentava 35 anos há 12 anos também. É inteligente com a frieza do gelo de inverno, magicamente poderosa além do que demonstra e genuinamente apaixonada pelo jogo político em si.</p>
+        <div class="stat-block" style="margin-top:1rem;">
+          <div class="stat-row"><span class="stat-key">Atributos</span><span class="stat-val">FOR 10 · DES 18 · INT 20 · CAR 22 · SAB 17</span></div>
+          <div class="stat-secret"><strong>Mistério</strong> Existem registros em três arquivos de três reinos de uma "Mulher das Vésperas" com descrição idêntica à Zara, de 150, 200 e 300 anos atrás. Ninguém juntou os pontos. Ou alguém juntou e não está vivo.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <img class="figure-card-img" src="https://i.pinimg.com/736x/d4/69/df/d469df9ff147f591012ce99266d90313.jpg" alt="Mestre Illusionista Kael">
+      <div class="figure-card-body">
+        <div class="figure-card-name">Mestre Illusionista Kael</div>
+        <div class="figure-card-title">O Olho que Tudo Vê · 55 anos</div>
+        <p>O maior illusionista vivo de Aethoria. Paradoxalmente, é o conselheiro mais honesto da corte de Veshar — sua filosofia é que quem controla a ilusão não precisa mentir.</p>
+        <div class="stat-block" style="margin-top:1rem;">
+          <div class="stat-row"><span class="stat-key">Atributos</span><span class="stat-val">FOR 9 · DES 15 · INT 22 · CAR 17 · SAB 19</span></div>
+          <div class="stat-secret"><strong>Trauma</strong> Kael construiu uma ilusão sobre um local de selamento — e o que estava do outro lado viu ele de volta. Está preocupado que a Profecia do Véu Rasgado seja real.</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Locais Notáveis</h2>
+    <div class="location-card">
+      <img class="location-card-img" src="https://i.pinimg.com/736x/71/4a/9d/714a9d515f6f05ff6f1c951efcccebf7.jpg" alt="Ruínas de Veth'Kal">
+      <div class="location-card-body">
+        <div class="location-card-name">🏚 As Ruínas de Veth'Kal</div>
+        <p>Uma cidade que existia antes do reino, de origem completamente desconhecida. Dentro das ruínas, ilusões se formam espontaneamente — mas ao contrário de ilusões mágicas normais, estas não podem ser dispersas com magia.</p>
+        <div class="tag-row"><span class="tag tag-red">ORIGEM DESCONHECIDA</span><span class="tag tag-purple">ILUSÕES PERMANENTES</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="chapter-sep"><span class="sep-ornament">— ✦ —</span></div>
+
+<!-- ══════════════════════════════════ THORNWALL ══════════════════════════════════ -->
+<section class="chapter-section" id="thornwall">
+  <div class="chapter-hero">
+    <div class="chapter-hero-bg" style="background-image:url('https://i.pinimg.com/736x/74/ad/50/74ad50fce2c313dcecf2576602d7c622.jpg')"></div>
+    <div class="chapter-hero-overlay"></div>
+    <div class="chapter-hero-content">
+      <div class="chapter-label">Capítulo VIII · O Centro</div>
+      <h2 class="chapter-title">Reino de Thornwall</h2>
+      <p class="chapter-desc">O Trono de Pedra e Tempo — que todos os outros reinos fingem não precisar e não conseguem dispensar</p>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="kingdom-banner">
+      <div class="kingdom-banner-symbol">⏳</div>
+      <div class="kingdom-banner-text">
+        <span class="kingdom-banner-name">Thornwall</span>
+        <span class="kingdom-banner-sub">O Trono de Pedra e Tempo · Centro de Aethoria · A Câmara dos Séculos</span>
+      </div>
+    </div>
+
+    <p>Thornwall é governado pela chamada <strong>Câmara dos Séculos</strong> — um conselho de anciãos cuja idade mínima de participação é 70 anos. O resultado é um governo lento, deliberado e incrivelmente estável que lembra de erros que os outros reinos já esqueceram e frequentemente repete.</p>
+    <p>O que torna Thornwall único é sua relação com o passado: a tradição de Adivinhação é mais forte aqui do que em qualquer outro lugar. Os <strong>Videntores</strong> — magos especializados em perceber ecos mágicos do passado — são uma instituição central da cultura. Thornwall sabe mais sobre a Era dos Dragões do que qualquer outro reino — e guarda esse conhecimento com cuidado perturbador.</p>
+
+    <div class="img-block">
+      <img src="https://i.pinimg.com/736x/05/bf/98/05bf98e1a1b306ea49e3c828ea7fffdd.jpg" alt="A Cidade de Pedra">
+      <div class="img-caption">🏔 A Cidade de Pedra — capital de Thornwall, construída dentro de uma montanha ao longo de milênios</div>
+    </div>
+
+    <h2 class="section-title">Figuras de Poder</h2>
+
+    <div class="figure-card">
+      <img class="figure-card-img" src="https://i.pinimg.com/736x/73/63/41/7363415cae9de25e98b71b063dcd6021.jpg" alt="Ancião-Mor Theron">
+      <div class="figure-card-body">
+        <div class="figure-card-name">Ancião-Mor Theron</div>
+        <div class="figure-card-title">O que Carrega Séculos · 97 anos</div>
+        <p>O membro mais antigo da Câmara. Nasceu antes da última grande guerra entre Karath e Solendria. É um Videntor de capacidade extraordinária — afirma que pode ouvir o presente de locais que esteve no passado, como se o tempo fosse parcialmente transparente.</p>
+        <div class="stat-block" style="margin-top:1rem;">
+          <div class="stat-row"><span class="stat-key">Atributos</span><span class="stat-val">FOR 8 · DES 9 · INT 20 · CAR 14 · SAB 28</span></div>
+          <div class="stat-secret"><strong>Peso que Carrega</strong> Theron é o único ser vivo que sabe a localização de todos os sete selos. Três foram profanados. Ele não interveio porque sabe que a tentativa de proteção é o gatilho — não o abandono.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <img class="figure-card-img" src="https://i.pinimg.com/736x/7c/94/9b/7c949bc8e45e4d8d54fa13df44934dc2.jpg" alt="Mestra Videntora Elara">
+      <div class="figure-card-body">
+        <div class="figure-card-name">Mestra Videntora Elara</div>
+        <div class="figure-card-title">A que Viu o Futuro e Não Fala · 62 anos</div>
+        <p>Há 15 anos, durante uma leitura de um artefato dracônico, viu algo que a fez queimar todas as suas notas e nunca mais aceitar um aprendiz. Continua trabalhando, mas os resultados vão diretamente ao Ancião-Mor.</p>
+        <div class="stat-block" style="margin-top:1rem;">
+          <div class="stat-row"><span class="stat-key">Atributos</span><span class="stat-val">FOR 9 · DES 11 · INT 19 · CAR 12 · SAB 26</span></div>
+          <div class="stat-secret"><strong>O que Viu</strong> Elara viu o Véu rasgar — não como possibilidade, mas como certeza. E viu o rosto do responsável pelo rompimento final. É um rosto que ela reconhece.</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Locais Notáveis</h2>
+    <div class="location-card">
+      <img class="location-card-img" src="https://i.pinimg.com/736x/fb/c6/27/fbc6279924b26dd7947af7216c5721da.jpg" alt="Arquivo das Pedras Eternas">
+      <div class="location-card-body">
+        <div class="location-card-name">📜 O Arquivo das Pedras Eternas</div>
+        <p>O maior inventário de artefatos da Era dos Dragões em existência. Cada objeto catalogado, analisado e guardado. Mais camadas de segurança do que qualquer fortaleza militar. Visitantes raramente veem mais do que as salas de entrada.</p>
+      </div>
+    </div>
+    <div class="location-card">
+      <div class="location-card-body">
+        <div class="location-card-name">🔊 A Planície dos Ecos</div>
+        <p>Vasta área plana onde acústica natural e mágica se combinam. Os Escutadores afirmam ouvir conversas de quilômetros. Os mais velhos afirmam ouvir ocasionalmente vozes que ninguém ainda vivo poderia ter emitido.</p>
+        <div class="tag-row"><span class="tag tag-purple">ADIVINHAÇÃO NATURAL</span><span class="tag">ECOS DO PASSADO</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="chapter-sep"><span class="sep-ornament">— ✦ —</span></div>
+
+<!-- ══════════════════════════════════ DRAGÕES ══════════════════════════════════ -->
+<section class="chapter-section" id="dragoes">
+  <div class="chapter-hero">
+    <div class="chapter-hero-bg" style="background-image:url('https://i.pinimg.com/736x/83/79/eb/8379ebef215490c3b5590fbf81ac2c2a.jpg')"></div>
+    <div class="chapter-hero-overlay"></div>
+    <div class="chapter-hero-content">
+      <div class="chapter-label">Capítulo IX · O que Foi</div>
+      <h2 class="chapter-title">O Reino dos Dragões</h2>
+      <p class="chapter-desc">O que foi e o que talvez ainda seja — em algum lugar entre o passado e o presente</p>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="pull-quote">
+      O Reino dos Dragões não existe mais. Todo mundo concorda nisso. E todo mundo está ignorando as evidências de que essa concordância pode estar errada.
+    </div>
+
+    <div class="img-block">
+      <img src="https://i.pinimg.com/736x/c9/34/3d/c9343da7b6331560017798d60175e9f9.jpg" alt="O que resta dos dragões" class="tall">
+      <div class="img-caption">🐉 Os Veios Dracônicos que alimentam toda a magia do mundo são, literalmente, os dragões transformados</div>
+    </div>
+
+    <h2 class="section-title">O que Realmente Aconteceu</h2>
+    <p>Os Videntores de Thornwall, os registros mais profundos da Biblioteca Perpétua de Solendria e os textos que Serath guarda em sua câmara privada todos apontam para a mesma conclusão: <strong>os dragões não morreram. Eles se transformaram.</strong></p>
+    <p>A Profecia do Véu Rasgado não é sobre um inimigo externo — é sobre os próprios dragões voltando. O selamento que os absorveu no Véu foi um sacrifício coletivo. Eles se tornaram a barreira entre Aethoria e o que havia além dela. Os Veios Dracônicos são literalmente os dragões, diluídos em energia pura, sustentando a barreira pelo poder de suas formas transformadas.</p>
+
+    <div class="warning-box">
+      <div class="info-box-title">⚠ O que Está Além do Véu</div>
+      <p>Chamado de formas diferentes nos textos antigos: <strong>O Vazio Faminto, O Que Sonha, A Ausência com Dentes</strong>. Os dragões não sabiam vencer isso diretamente — apenas contê-lo, indefinidamente, ao custo de tudo o que eram. O fato de que escolheram o sacrifício implica que consideram a ameaça real o suficiente para justificá-lo.</p>
+    </div>
+
+    <h2 class="section-title">Os Dragões Dormentes</h2>
+    <p>Alguns dragões resistiram ao sacrifício coletivo. Continuam existindo, dormindo em câmaras profundas em locais remotos. Acordam com dor. Quando falam, sempre transmitem a mesma mensagem: o Véu não vai durar.</p>
+
+    <div class="img-block">
+      <img src="https://i.pinimg.com/736x/00/31/ac/0031acbea9e639b493494c4ae44d2b98.jpg" alt="Cavernas onde dormem os dragões">
+      <div class="img-caption">🔥 Nas profundezas — onde a pedra ainda guarda o calor de um ser que nunca deveria dormir</div>
+    </div>
+
+    <div class="dragon-block">
+      <div class="dragon-block-name">Varaximor, o Escarlate</div>
+      <div class="dragon-block-epithet">O Mais Antigo · O Sétimo a Resistir · Karath — Minas de Valdros</div>
+      <p class="dragon-block-desc">O mais antigo e mais consciente dos remanescentes. Dorme nas profundezas das Minas de Valdros, onde o Primeiro Selo foi rompido. Os mineradores que selaram os níveis mais profundos viram sua forma entre as pedras. Fala com o Archimago Serath através dos sonhos do mago. É ele o "sétimo dragão" da Profecia do Sangue Desperto — o que significa que sua vigília pode ser o gatilho para o cumprimento da profecia da esperança.</p>
+    </div>
+
+    <div class="dragon-block">
+      <div class="dragon-block-name">Ezurath, a Cinzenta</div>
+      <div class="dragon-block-epithet">A Sonhadora · Karath — Centro da Floresta Negra</div>
+      <p class="dragon-block-desc">Dorme no centro da Floresta Negra de Karath. É ela que dá à floresta sua natureza perturbadora. Não fala — apenas sonha. E seus sonhos se infiltram nas mentes dos que ficam tempo demais na floresta. Os Guardiões da Floresta Negra sabem que há algo no centro. Nunca foram lá para confirmar suas suspeitas.</p>
+    </div>
+
+    <div class="dragon-block">
+      <div class="dragon-block-name">Thessivorn</div>
+      <div class="dragon-block-epithet">O Atormentado · O Mais Disposto a Ajudar · Mirova — Floresta Mediana</div>
+      <p class="dragon-block-desc">Dorme nas raízes mais profundas da Floresta Mediana de Mirova. É o dragão com quem o Druida-Mor Sylvan se comunica através da magia das raízes. É o mais disposto a ajudar entre os remanescentes — e o mais atormentado por ter recusado o sacrifício. Sente o peso de cada criatura que sofre por causa do enfraquecimento do Véu.</p>
+    </div>
+
+    <div class="info-box">
+      <div class="info-box-title">Os Três Sem Nome</div>
+      <p>Mencionados apenas em fragmentos de Thornwall como "os que escolheram o esquecimento". Localização desconhecida. Podem não estar dormindo de forma reconhecível. A teoria mais assustadora: podem já ter acordado completamente, mas sem memórias de quem foram.</p>
+    </div>
+
+    <!-- ÁRVORE DAS LINHAGENS DRACÔNICAS -->
+    <h2 class="section-title">Árvore das Linhagens Dracônicas</h2>
+    <p>Durante a Era dos Dragões, alguns dragões formaram vínculos com mortais. Descendentes dessas linhagens carregam o <strong>Sangue Desperto</strong>. A árove abaixo mostra as principais linhagens conhecidas e suas conexões com as figuras de poder atuais.</p>
+
+    <div class="genealogy-wrapper">
+      <div class="gen-tree">
+        <!-- Dragões originais -->
+        <div class="gen-row">
+          <div class="gen-node dragon">
+            <span class="gen-name">Varaximor</span>
+            <span class="gen-title">O Escarlate · Karath</span>
+          </div>
+          <div class="gen-node dragon">
+            <span class="gen-name">Thessivorn</span>
+            <span class="gen-title">O Atormentado · Mirova</span>
+          </div>
+          <div class="gen-node dragon dead">
+            <span class="gen-name">Wyrm Desconhecido</span>
+            <span class="gen-title">Linhagem de Veshar</span>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-around; width:100%; padding: 0 3rem;">
+          <div class="gen-connector"></div>
+          <div class="gen-connector"></div>
+          <div class="gen-connector"></div>
+        </div>
+
+        <!-- Vínculos mortais originais -->
+        <div class="gen-row">
+          <div class="gen-node dead">
+            <span class="gen-name">Linhagem Varek Antiga</span>
+            <span class="gen-title">Fundadores de Karath · †</span>
+          </div>
+          <div class="gen-node dead">
+            <span class="gen-name">Clã Arborino Primordial</span>
+            <span class="gen-title">Antecessores de Sylvan · †</span>
+          </div>
+          <div class="gen-node dead">
+            <span class="gen-name">Família Veth Original</span>
+            <span class="gen-title">Antecessores de Zara · †?</span>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-around; width:100%; padding: 0 3rem;">
+          <div class="gen-connector"></div>
+          <div class="gen-connector"></div>
+          <div class="gen-connector"></div>
+        </div>
+
+        <!-- Portadores atuais conhecidos -->
+        <div class="gen-row">
+          <div class="gen-node major">
+            <span class="gen-name">Serath</span>
+            <span class="gen-title">Archimago · Karath</span>
+          </div>
+          <div class="gen-node major">
+            <span class="gen-name">Sylvan</span>
+            <span class="gen-title">Druida-Mor · Mirova</span>
+          </div>
+          <div class="gen-node major">
+            <span class="gen-name">Zara Veth</span>
+            <span class="gen-title">Senhora das Vésperas · Veshar</span>
+          </div>
+        </div>
+
+        <div style="text-align:center; padding: 0.5rem 0;">
+          <div class="gen-connector" style="margin:0 auto;"></div>
+        </div>
+
+        <!-- O Escolhido -->
+        <div class="gen-row">
+          <div class="gen-node" style="border-color: #9b59d0; background: rgba(74,26,106,0.3); border-style:dashed; min-width:200px;">
+            <span class="gen-name" style="color:#d4b8f0;">??? — O Escolhido</span>
+            <span class="gen-title" style="color:#9b59d0;">Sangue de Dois Mundos</span>
+          </div>
+        </div>
+
+        <p style="text-align:center; font-size:0.8rem; color:var(--mist); margin-top:1rem; font-style:italic;">† morto confirmado &nbsp;|&nbsp; †? existência em debate &nbsp;|&nbsp; tracejado = não confirmado</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="chapter-sep"><span class="sep-ornament">— ✦ —</span></div>
+
+<!-- ══════════════════════════════════ VELDRAN ══════════════════════════════════ -->
+<section class="chapter-section" id="veldran">
+  <div class="chapter-hero">
+    <div class="chapter-hero-bg" style="background-image:url('https://i.pinimg.com/736x/00/11/c3/0011c39cad660b2cc4d89d4f98aefe47.jpg')"></div>
+    <div class="chapter-hero-overlay"></div>
+    <div class="chapter-hero-content">
+      <div class="chapter-label">Capítulo X · Território Neutro</div>
+      <h2 class="chapter-title">Veldran — A Cidade Livre</h2>
+      <p class="chapter-desc">A cidade que pertence a todos e a ninguém — onde a neutralidade é o jogo mais perigoso</p>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="img-block">
+      <img src="https://i.pinimg.com/736x/00/11/c3/0011c39cad660b2cc4d89d4f98aefe47.jpg" alt="Veldran — A Cidade Livre" class="tall">
+      <div class="img-caption">⚖ Veldran — onde diplomatas de reinos em guerra sentam à mesa lado a lado, e todo mundo tem uma segunda agenda</div>
+    </div>
+
+    <p>Veldran não é uma cidade — é uma ideia que se recusa a morrer apesar de todos os esforços em contrário. Fundada há 340 anos por um acordo entre os cinco reinos (quando eram seis), Veldran foi designada território neutro: nenhum reino pode anexá-la, nenhum exército pode entrar com armas.</p>
+
+    <p>Na prática, Veldran é a cidade mais perigosa de Aethoria — não por violência aberta, mas pela concentração de interesses conflitantes num espaço onde as regras habituais não se aplicam. É onde mercadores vendem coisas ilegais em todos os cinco reinos e onde informação de alto valor circula mais livremente do que em qualquer outro lugar.</p>
+
+    <div class="pull-quote">
+      Veldran é o único lugar em Aethoria onde você pode conversar honestamente com um inimigo. Isso não significa que a conversa seja segura.
+      <span class="quote-attr">— Bero, Mestre do Comércio de Veldran</span>
+    </div>
+
+    <h2 class="section-title">O Círculo dos Sete</h2>
+    <div class="faction-grid">
+      <div class="faction-card">
+        <div class="faction-name">Comércio</div>
+        <p class="faction-desc">Bero — em seu quinto mandato. O homem mais conectado de Aethoria. Memória perfeita para números e quem deve a quem.</p>
+        <span class="faction-tag">NEUTRO</span>
+      </div>
+      <div class="faction-card">
+        <div class="faction-name">Magia</div>
+        <p class="faction-desc">Syndra — fundadora da Academia Aberta. Criando magos sem lealdade nacional. Adorada por alunos, temida por reinos.</p>
+        <span class="faction-tag">ACADEMIA</span>
+      </div>
+      <div class="faction-card">
+        <div class="faction-name">Lei</div>
+        <p class="faction-desc">Vago atualmente. O cargo rotaciona com frequência perturbadora entre juristas de diferentes reinos com agendas diferentes.</p>
+        <span class="faction-tag">DISPUTADO</span>
+      </div>
+      <div class="faction-card">
+        <div class="faction-name">Armas</div>
+        <p class="faction-desc">Representante dos Sem-Bandeira — mercenários que renunciaram à lealdade nacional. Usados por todos os reinos enquanto é negado publicamente.</p>
+        <span class="faction-tag">MERCENÁRIO</span>
+      </div>
+      <div class="faction-card">
+        <div class="faction-name">A Vaga</div>
+        <p class="faction-desc">"Sete" — identidade completamente desconhecida. Parece saber de eventos antes que aconteçam. O padrão de morte dos Ocupantes pode estar prestes a se repetir — de baixo para cima.</p>
+        <span class="faction-tag tag-red">MALDITO</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">Locais Notáveis</h2>
+    <div class="img-duo">
+      <img src="https://i.pinimg.com/736x/a6/c2/8c/a6c28c7408bd8cb0a2ff1e731176c7f0.jpg" alt="Plaza dos Acordos">
+      <img src="https://i.pinimg.com/736x/09/17/97/091797fab6c710bef7b21c898aa7d1bc.jpg" alt="Rua dos Fins">
+    </div>
+    <div class="location-card">
+      <div class="location-card-body">
+        <div class="location-card-name">⚖ A Plaza dos Acordos</div>
+        <p>Onde o Tratado de Neutralidade foi assinado — e onde toda disputa interreino pode ser trazida para arbitragem. Propriedade mágica única: nenhuma mentira pode ser dita em seu centro sem que o mentiroso sinta uma queimação na língua. Diplomatas aprendem a ficar nas bordas.</p>
+      </div>
+    </div>
+    <div class="location-card">
+      <div class="location-card-body">
+        <div class="location-card-name">🌑 A Rua dos Fins</div>
+        <p>O distrito mais antigo de Veldran — mais velho que o acordo de neutralidade, de origem desconhecida. Sempre tem luz própria mesmo na escuridão completa. Às vezes parece mais longa por dentro do que por fora. Ninguém mora lá permanentemente, mas ninguém consegue impedir que as pessoas voltem.</p>
+        <div class="tag-row"><span class="tag tag-red">ORIGEM ANTERIOR AO TRATADO</span><span class="tag tag-purple">POSSIVELMENTE UM SELO</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="chapter-sep"><span class="sep-ornament">— ✦ —</span></div>
+
+<!-- ══════════════════════════════════ TEIA DE CONEXÕES ══════════════════════════════════ -->
+<section class="chapter-section" id="conexoes">
+  <div class="chapter-hero">
+    <div class="chapter-hero-bg" style="background-image:url('https://i.pinimg.com/736x/7e/75/97/7e75976c3556975b3de7f027f801c16e.jpg')"></div>
+    <div class="chapter-hero-overlay"></div>
+    <div class="chapter-hero-content">
+      <div class="chapter-label">Capítulo XI · As Tensões</div>
+      <h2 class="chapter-title">Teia de Conexões</h2>
+      <p class="chapter-desc">Os fios invisíveis que ligam reinos, figuras e destinos</p>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+
+    <!-- SVG CONNECTION MAP -->
+    <div class="connection-section">
+      <div class="connection-title">Mapa de Tensões e Alianças</div>
+      <div class="connection-svg-wrapper">
+        <svg class="connection-map" viewBox="0 0 900 620" width="900" height="620" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr-gold" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#c9a84c" opacity="0.7"/>
+            </marker>
+            <marker id="arr-red" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#8b1a1a" opacity="0.8"/>
+            </marker>
+            <marker id="arr-purple" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#9b59d0" opacity="0.7"/>
+            </marker>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+            </filter>
+          </defs>
+          
+          <!-- Background -->
+          <rect width="900" height="620" fill="#0d0a07" rx="4"/>
+          
+          <!-- REINOS (hexágonos) -->
+          <!-- Karath - top left -->
+          <g transform="translate(130,110)">
+            <polygon points="0,-50 43,-25 43,25 0,50 -43,25 -43,-25" fill="#3d0a0a" stroke="#c9a84c" stroke-width="1.5"/>
+            <text x="0" y="-8" text-anchor="middle" font-family="'Cinzel',serif" font-size="13" fill="#e8c97a">KARATH</text>
+            <text x="0" y="10" text-anchor="middle" font-family="'Cinzel',serif" font-size="9" fill="#8a9aaa">Norte</text>
+            <text x="0" y="25" text-anchor="middle" font-family="monospace" font-size="8" fill="#c9a84c">🔥</text>
+          </g>
+          
+          <!-- Solendria - top right -->
+          <g transform="translate(770,110)">
+            <polygon points="0,-50 43,-25 43,25 0,50 -43,25 -43,-25" fill="#0d1f3c" stroke="#c9a84c" stroke-width="1.5"/>
+            <text x="0" y="-8" text-anchor="middle" font-family="'Cinzel',serif" font-size="12" fill="#e8c97a">SOLENDRIA</text>
+            <text x="0" y="10" text-anchor="middle" font-family="'Cinzel',serif" font-size="9" fill="#8a9aaa">Leste</text>
+            <text x="0" y="25" text-anchor="middle" font-family="monospace" font-size="8" fill="#c9a84c">☀</text>
+          </g>
+          
+          <!-- Thornwall - center -->
+          <g transform="translate(450,180)">
+            <polygon points="0,-55 48,-27 48,27 0,55 -48,27 -48,-27" fill="#1a1a0a" stroke="#c9a84c" stroke-width="2"/>
+            <text x="0" y="-8" text-anchor="middle" font-family="'Cinzel',serif" font-size="12" fill="#e8c97a">THORNWALL</text>
+            <text x="0" y="10" text-anchor="middle" font-family="'Cinzel',serif" font-size="9" fill="#8a9aaa">Centro</text>
+            <text x="0" y="27" text-anchor="middle" font-family="monospace" font-size="8" fill="#c9a84c">⏳</text>
+          </g>
+          
+          <!-- Veshar - mid left -->
+          <g transform="translate(110,360)">
+            <polygon points="0,-50 43,-25 43,25 0,50 -43,25 -43,-25" fill="#0d0a1f" stroke="#c9a84c" stroke-width="1.5"/>
+            <text x="0" y="-8" text-anchor="middle" font-family="'Cinzel',serif" font-size="13" fill="#e8c97a">VESHAR</text>
+            <text x="0" y="10" text-anchor="middle" font-family="'Cinzel',serif" font-size="9" fill="#8a9aaa">Oeste</text>
+            <text x="0" y="25" text-anchor="middle" font-family="monospace" font-size="8" fill="#c9a84c">👁</text>
+          </g>
+          
+          <!-- Mirova - bottom right -->
+          <g transform="translate(770,380)">
+            <polygon points="0,-50 43,-25 43,25 0,50 -43,25 -43,-25" fill="#0a1a0a" stroke="#c9a84c" stroke-width="1.5"/>
+            <text x="0" y="-8" text-anchor="middle" font-family="'Cinzel',serif" font-size="13" fill="#e8c97a">MIROVA</text>
+            <text x="0" y="10" text-anchor="middle" font-family="'Cinzel',serif" font-size="9" fill="#8a9aaa">Sul</text>
+            <text x="0" y="25" text-anchor="middle" font-family="monospace" font-size="8" fill="#c9a84c">🌊</text>
+          </g>
+          
+          <!-- Veldran - center bottom -->
+          <g transform="translate(450,480)">
+            <circle cx="0" cy="0" r="50" fill="#1a1510" stroke="#c9a84c" stroke-width="2" stroke-dasharray="5,3"/>
+            <text x="0" y="-8" text-anchor="middle" font-family="'Cinzel',serif" font-size="12" fill="#e8c97a">VELDRAN</text>
+            <text x="0" y="10" text-anchor="middle" font-family="'Cinzel',serif" font-size="9" fill="#8a9aaa">Livre</text>
+            <text x="0" y="27" text-anchor="middle" font-family="monospace" font-size="8" fill="#c9a84c">⚖</text>
+          </g>
+
+          <!-- O Véu — background concept -->
+          <g transform="translate(450,300)">
+            <circle cx="0" cy="0" r="120" fill="none" stroke="#9b59d0" stroke-width="1" stroke-dasharray="3,5" opacity="0.3"/>
+            <text x="0" y="5" text-anchor="middle" font-family="'Cinzel',serif" font-size="10" fill="#9b59d0" opacity="0.4">O VÉU</text>
+          </g>
+          
+          <!-- CONEXÕES -->
+          <!-- Karath → Thornwall: Serath monitora selos -->
+          <line x1="173" y1="130" x2="400" y2="175" stroke="#c9a84c" stroke-width="1.5" opacity="0.5" marker-end="url(#arr-gold)"/>
+          <text x="265" y="145" font-family="monospace" font-size="8" fill="#c9a84c" opacity="0.7" transform="rotate(-8,265,145)">Serath monitora selos</text>
+          
+          <!-- Solendria → Thornwall -->
+          <line x1="727" y1="130" x2="498" y2="175" stroke="#c9a84c" stroke-width="1.5" opacity="0.5" marker-end="url(#arr-gold)"/>
+          <text x="590" y="145" font-family="monospace" font-size="8" fill="#c9a84c" opacity="0.7" transform="rotate(8,590,145)">espionagem mútua</text>
+          
+          <!-- Veshar → todos -->
+          <line x1="153" y1="340" x2="385" y2="210" stroke="#9b59d0" stroke-width="1" opacity="0.4" stroke-dasharray="4,3" marker-end="url(#arr-purple)"/>
+          <line x1="153" y1="375" x2="400" y2="450" stroke="#9b59d0" stroke-width="1" opacity="0.4" stroke-dasharray="4,3" marker-end="url(#arr-purple)"/>
+          <text x="200" y="300" font-family="monospace" font-size="8" fill="#9b59d0" opacity="0.6">agentes em todos</text>
+          
+          <!-- Thornwall → Veldran -->
+          <line x1="450" y1="235" x2="450" y2="430" stroke="#c9a84c" stroke-width="1" opacity="0.3" stroke-dasharray="3,4"/>
+          <text x="460" y="340" font-family="monospace" font-size="8" fill="#c9a84c" opacity="0.5">observa</text>
+          
+          <!-- Karath → Mirova: tensão norte-sul -->
+          <line x1="173" y1="155" x2="727" y2="360" stroke="#8b1a1a" stroke-width="1.5" opacity="0.4" stroke-dasharray="6,3" marker-end="url(#arr-red)"/>
+          <text x="420" y="285" font-family="monospace" font-size="8" fill="#8b1a1a" opacity="0.7">tensão histórica</text>
+          
+          <!-- Solendria → Mirova -->
+          <line x1="770" y1="160" x2="770" y2="330" stroke="#c9a84c" stroke-width="1" opacity="0.4" marker-end="url(#arr-gold)"/>
+          <text x="782" y="250" font-family="monospace" font-size="8" fill="#c9a84c" opacity="0.6">influência</text>
+          
+          <!-- Mirova → Veldran -->
+          <line x1="740" y1="395" x2="500" y2="460" stroke="#c9a84c" stroke-width="1" opacity="0.4" marker-end="url(#arr-gold)"/>
+          
+          <!-- Karath → Veldran -->
+          <line x1="173" y1="155" x2="405" y2="444" stroke="#c9a84c" stroke-width="1" opacity="0.3" marker-end="url(#arr-gold)"/>
+          
+          <!-- SELOS - pontos vermelhos -->
+          <circle cx="130" cy="215" r="7" fill="#8b1a1a" stroke="#e57373" stroke-width="1.5"/>
+          <text x="143" y="213" font-family="monospace" font-size="7" fill="#e57373">SELO 1 ✗</text>
+          
+          <circle cx="770" cy="210" r="7" fill="#8b1a1a" stroke="#e57373" stroke-width="1.5"/>
+          <text x="720" y="208" font-family="monospace" font-size="7" fill="#e57373">SELO 2 ✗</text>
+
+          <circle cx="450" cy="360" r="7" fill="#8b1a1a" stroke="#e57373" stroke-width="1.5" opacity="0.5"/>
+          <text x="462" y="358" font-family="monospace" font-size="7" fill="#e57373" opacity="0.7">SELO 3 ✗?</text>
+          
+          <!-- Legend -->
+          <g transform="translate(20,560)">
+            <line x1="0" y1="8" x2="30" y2="8" stroke="#c9a84c" stroke-width="1.5"/>
+            <text x="35" y="12" font-family="monospace" font-size="8" fill="#c9a84c">aliança/monitoramento</text>
+            <line x1="0" y1="22" x2="30" y2="22" stroke="#8b1a1a" stroke-width="1.5" stroke-dasharray="5,3"/>
+            <text x="35" y="26" font-family="monospace" font-size="8" fill="#8b1a1a">tensão/conflito</text>
+            <line x1="0" y1="36" x2="30" y2="36" stroke="#9b59d0" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="35" y="40" font-family="monospace" font-size="8" fill="#9b59d0">espionagem (Veshar)</text>
+            <circle cx="15" cy="50" r="5" fill="#8b1a1a" stroke="#e57373" stroke-width="1"/>
+            <text x="35" y="54" font-family="monospace" font-size="8" fill="#e57373">selo rompido</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <h2 class="section-title">As Grandes Tensões Atuais</h2>
+
+    <div class="info-box">
+      <div class="info-box-title">⚔ A Crise de Sucessão de Karath</div>
+      <p>A doença terminal do Rei Aldric é conhecida apenas por um punhado de pessoas — mas as consequências políticas já se manifestam. As quatro linhas colaterais da Casa Varek se posicionam. Solendria monitora. Veshar tem agentes em todos os campos. Thornwall observa e registra. Mirova está distraída — mas não pode ignorar que seu maior rival ao norte está prestes a enfraquecer.</p>
+    </div>
+
+    <div class="warning-box">
+      <div class="info-box-title">💀 O Problema dos Selos</div>
+      <p>Três dos sete selos foram profanados por pessoas que não sabiam o que estavam fazendo. O efeito acumulado é mensurável: magia se comportando de forma errática em certas regiões; mortos que não descansam adequadamente; criaturas de natureza desconhecida avistadas em áreas remotas; dragões dormentes tendo pesadelos que se manifestam como tremores de terra.</p>
+    </div>
+
+    <div class="prophecy-box">
+      <div class="info-box-title">✦ A Questão que Define a Campanha</div>
+      <p class="prophecy-text">O mundo está se aproximando de um ponto de ruptura em múltiplos eixos simultaneamente. A Profecia do Sangue Desperto aponta para reunificação e cura. A Profecia do Véu Rasgado aponta para colapso. Ambas são verdadeiras. A questão não é qual será cumprida — é qual será cumprida primeiro. E o que os jogadores escolhem fazer enquanto isso ainda é uma escolha.</p>
+    </div>
+
+    <div class="pull-quote">
+      Os dragões não morreram por nós. Morreram pelo que viria depois de nós — pela possibilidade de que algo valessem o sacrifício. Ainda não sabemos se valemos.
+      <span class="quote-attr">— Thessivorn, conforme relatado por Sylvan Druida-Mor de Mirova</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ MAPA DO CONTINENTE ══════════════════════════════════ -->
+<section style="padding: 6rem 2rem; background: var(--ink); position: relative; overflow: hidden;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(201,168,76,0.04) 0%, transparent 70%);pointer-events:none;"></div>
+  <div class="container" style="max-width:1100px;margin:0 auto;position:relative;z-index:1;">
+
+    <h2 class="section-title">Mapa do Continente</h2>
+
+    <div style="
+      border: 1px solid var(--gold-dark);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 0 80px rgba(201,168,76,0.08), 0 0 0 1px rgba(201,168,76,0.1) inset;
+    ">
+      <!-- Corner ornaments -->
+      <div style="position:absolute;top:12px;left:12px;width:30px;height:30px;border-top:2px solid var(--gold-dark);border-left:2px solid var(--gold-dark);z-index:2;pointer-events:none;"></div>
+      <div style="position:absolute;top:12px;right:12px;width:30px;height:30px;border-top:2px solid var(--gold-dark);border-right:2px solid var(--gold-dark);z-index:2;pointer-events:none;"></div>
+      <div style="position:absolute;bottom:12px;left:12px;width:30px;height:30px;border-bottom:2px solid var(--gold-dark);border-left:2px solid var(--gold-dark);z-index:2;pointer-events:none;"></div>
+      <div style="position:absolute;bottom:12px;right:12px;width:30px;height:30px;border-bottom:2px solid var(--gold-dark);border-right:2px solid var(--gold-dark);z-index:2;pointer-events:none;"></div>
+
+      <img
+        src="https://i.pinimg.com/736x/d8/e9/d3/d8e9d3d0c1d31be15879b1c9097acb37.jpg"
+        alt="Mapa do Continente de Aethoria"
+        style="
+          display: block;
+          width: 100%;
+          height: auto;
+          filter: sepia(0.25) brightness(0.92) contrast(1.05);
+        "
+      />
+    </div>
+
+    <p style="
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.35rem;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      margin-top: 1.5rem;
+      opacity: 0.7;
+    ">Cartografia Oficial · O Mundo Conhecido de Aethoria</p>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ FOOTER ══════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">AETHORIA</div>
+  <p>Atlas do Mundo Conhecido · Herança RPG · Suplemento de Cenário</p>
+  <p style="margin-top:1rem; opacity:0.4; font-family:'Fira Code',monospace; font-size:0.72rem;">5 Reinos · 1 Cidade Livre · 6 Dragões Dormentes · 7 Selos · 2 Profecias</p>
+  <div style="margin-top:2rem; width:250px; height:1px; background:linear-gradient(to right,transparent,var(--gold-dark),transparent); margin-left:auto; margin-right:auto;"></div>
+  <p style="margin-top:1.5rem; opacity:0.3; font-size:0.78rem;">Material do Mestre · Uso Exclusivo para Herança RPG</p>
+</footer>
+
+</body>
+</html>
